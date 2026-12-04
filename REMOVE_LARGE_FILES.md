@@ -1,3 +1,5 @@
+> Weight files are already gitignored. The README explains the Hugging Face id. Rewriting git history is not required for the commands in the README.
+
 # Removing Large Files from Git History
 
 The model file (model.safetensors - 255MB) is too large for GitHub. Here's how to fix it:

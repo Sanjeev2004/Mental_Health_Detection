@@ -1,4 +1,6 @@
-# 🔧 Fix for Streamlit Cloud Deployment Error
+> Current setup is in the README. Inference uses a local `model.safetensors` when that file is present, otherwise `recklessme/mh_3class_distil_final`. The API module is `app.api:app`. There is no `requirements-deploy.txt`.
+
+# Fix for Streamlit Cloud Deployment Error
 
 ## Problem
 The app shows an error on Streamlit Cloud because model files (`*.safetensors`) are excluded by `.gitignore` and won't be uploaded to GitHub.

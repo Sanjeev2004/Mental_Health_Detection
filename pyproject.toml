@@ -1,0 +1,40 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mental-health-detection"
+version = "1.0.0"
+description = "Educational 3-class DistilBERT classifier for short mental-health statements."
+readme = "README.md"
+requires-python = ">=3.10"
+authors = [{name = "Sanjeev Kumar"}]
+dependencies = [
+    "torch==2.5.1",
+    "transformers==4.57.3",
+    "safetensors==0.5.3",
+    "tqdm==4.67.1",
+    "streamlit==1.51.0",
+    "fastapi==0.115.6",
+    "uvicorn==0.34.0",
+    "pydantic==2.10.6",
+    "requests==2.32.3",
+    "pandas==2.2.3",
+    "numpy==2.2.6",
+    "scikit-learn==1.6.1",
+    "nltk==3.9.1",
+]
+
+[project.optional-dependencies]
+train = ["datasets==3.3.2", "accelerate==1.6.0"]
+dev = ["httpx==0.28.1", "pytest==8.3.5"]
+
+[project.scripts]
+mh-predict = "mental_health.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["mental_health*"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]

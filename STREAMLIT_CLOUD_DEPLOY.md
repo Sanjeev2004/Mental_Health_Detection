@@ -1,4 +1,6 @@
-# 🌐 Streamlit Cloud Deployment Guide
+> Current setup is in the README. Main file for Streamlit Cloud is `app/app.py`. The API, if you run it, is `uvicorn app.api:app`. Weights load from `recklessme/mh_3class_distil_final` when they are not on disk. There is no `requirements-deploy.txt`.
+
+# Streamlit Cloud Deployment Guide
 
 Complete step-by-step guide for deploying on Streamlit Cloud (100% Free).
 

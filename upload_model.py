@@ -1,6 +1,7 @@
 """
 Simple script to upload model to Hugging Face Hub.
 """
+import os
 import sys
 from pathlib import Path
 
@@ -11,8 +12,9 @@ except ImportError:
     print("   Install it with: pip install huggingface_hub")
     sys.exit(1)
 
-# Configuration
-HF_USERNAME = "Sanjeev2004"  # Your Hugging Face username
+# Configuration. The app's default hub id is recklessme/mh_3class_distil_final.
+# Set HF_USERNAME before uploading to a different account.
+HF_USERNAME = os.getenv("HF_USERNAME", "Sanjeev2004")
 MODEL_NAME = "mh_3class_distil_final"
 LOCAL_MODEL_PATH = Path("models/base_model/mh_3class_distil_final")
 REPO_ID = f"{HF_USERNAME}/{MODEL_NAME}"
@@ -76,12 +78,9 @@ def main():
         print(f"   View at: https://huggingface.co/{REPO_ID}")
         print()
         print("Next steps:")
-        print(f"   1. Model ID in app/app.py is already set to: {REPO_ID}")
-        print("   2. Commit and push your changes:")
-        print("      git add app/app.py upload_model.py DEPLOYMENT_FIX.md")
-        print("      git commit -m 'Add Hugging Face Hub support'")
-        print("      git push")
-        print("   3. Your Streamlit Cloud app should now work!")
+        print(f"   1. Point inference at this repo with HUGGING_FACE_MODEL_ID={REPO_ID}")
+        print("      The default in code is recklessme/mh_3class_distil_final.")
+        print("   2. Restart Streamlit or the API so it reloads the id.")
         
     except Exception as e:
         print(f"ERROR uploading model: {str(e)}")

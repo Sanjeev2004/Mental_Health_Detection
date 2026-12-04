@@ -1,8 +1,3 @@
 @echo off
-echo Starting Mental Health Detection Streamlit App...
-echo.
+cd /d "%~dp0"
 streamlit run app/app.py --server.port 8501 --server.address localhost
-
-
-
-

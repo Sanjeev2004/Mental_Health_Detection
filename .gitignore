@@ -53,6 +53,21 @@ models/**/*.bin
 # NLTK data (downloaded automatically)
 notebook/nltk_data/
 
+# Tests and caches
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Training outputs. The Kaggle CSV the notebook used is not part of this tree.
+data/raw/mental_health.csv
+outputs/
+checkpoints/
+mh_3class_distil/
+wandb/
+*.zip
+
 # Temporary files
 *.tmp
 *.bak
