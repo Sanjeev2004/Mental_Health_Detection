@@ -7,10 +7,11 @@ import os
 from huggingface_hub import HfApi
 from pathlib import Path
 
-# Configuration - UPDATE THESE VALUES
-HF_USERNAME = "Sanjeev2004"  # Your Hugging Face username
-MODEL_NAME = "mh_3class_distil_final"  # Name for your model on Hugging Face
-LOCAL_MODEL_PATH = "models/base_model/mh_3class_distil_final"  # Local path to your model
+# The running app defaults to recklessme/mh_3class_distil_final.
+# Set HF_USERNAME to upload somewhere else, then set HUGGING_FACE_MODEL_ID to match.
+HF_USERNAME = os.getenv("HF_USERNAME", "Sanjeev2004")
+MODEL_NAME = "mh_3class_distil_final"
+LOCAL_MODEL_PATH = "models/base_model/mh_3class_distil_final"
 
 def upload_model():
     """Upload the model to Hugging Face Hub."""
@@ -54,10 +55,10 @@ def upload_model():
     print()
     print(f"✅ Success! Model uploaded to: https://huggingface.co/{repo_id}")
     print()
-    print("📝 Next steps:")
-    print(f"   1. Update HUGGING_FACE_MODEL_ID in app/app.py to: '{repo_id}'")
-    print("   2. Commit and push your changes to GitHub")
-    print("   3. Your Streamlit Cloud app should now work!")
+    print("Next steps:")
+    print(f"   1. Export HUGGING_FACE_MODEL_ID={repo_id}")
+    print("      The default in code is recklessme/mh_3class_distil_final.")
+    print("   2. Restart the app. Weight files stay gitignored.")
     
     return True
 

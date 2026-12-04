@@ -1,0 +1,4 @@
+# Extra packages for python -m mental_health.train and the training notebook.
+-r requirements.txt
+datasets==3.3.2
+accelerate==1.6.0

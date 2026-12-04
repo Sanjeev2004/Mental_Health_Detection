@@ -1,17 +1,24 @@
-# Core ML Libraries
-torch
-transformers
-sentencepiece
+# Pins for the demo, the API, and a retraining run.
+# The fine-tuned checkpoint was saved with transformers 4.57.3.
+# GitHub Actions installs requirements-dev.txt only (no torch).
+#
+# CPU-only torch wheel, if the default PyPI wheel is too large:
+#   pip install torch==2.5.1 --index-url https://download.pytorch.org/whl/cpu
 
-# Streamlit App
-streamlit
+torch==2.5.1
+transformers==4.57.3
+safetensors==0.5.3
+tqdm==4.67.1
 
-# Data Processing
-pandas
-numpy
+streamlit==1.51.0
+fastapi==0.115.6
+uvicorn==0.34.0
+pydantic==2.10.6
+requests==2.32.3
 
-# NLP Processing
-nltk
+pandas==2.2.3
+numpy==2.2.6
+scikit-learn==1.6.1
 
-# Utilities
-tqdm
+# Notebook 01 only. The classifier does not import nltk.
+nltk==3.9.1

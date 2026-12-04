@@ -1,3 +1,5 @@
+> Current setup is in the README. The app does not read `Sanjeev2004` unless `HUGGING_FACE_MODEL_ID` is set. Default weights: `recklessme/mh_3class_distil_final`.
+
 # Quick Guide: Upload Model to Hugging Face Hub
 
 ## Step 1: Login to Hugging Face
